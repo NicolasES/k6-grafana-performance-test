@@ -34,5 +34,15 @@ services:
       - "1025:1025"
       - "8025:8025"
 
+  k6:
+    image: grafana/k6
+    container_name: k6
+    profiles:
+      - tools
+    volumes:
+      - ./tests/k6:/scripts
+    environment:
+      - API_URL=http://app:8000/api/checkout
+
 volumes:
   mysql_data:
