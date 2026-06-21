@@ -6,7 +6,7 @@ export const options = {
     stages: [
         { duration: '5s', target: 10 }, // Sobe para 10 usuários virtuais em 5 segundos
         { duration: '15s', target: 100 }, // Aumenta para 100 usuários em 15 segundos
-        { duration: '5s', target: 100 },  // Mantém o pico por 5 segundos
+        { duration: '30s', target: 100 },  // Mantém o pico por 5 segundos
         { duration: '5s', target: 0 },   // Desce para 0 no final
     ],
     thresholds: {
