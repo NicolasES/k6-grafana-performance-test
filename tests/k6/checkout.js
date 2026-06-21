@@ -17,7 +17,8 @@ export const options = {
 
 // Dados dinâmicos para simular vários clientes diferentes
 export default function () {
-    const url = __ENV.API_URL || 'http://localhost:8000/api/checkout';
+    // const url = __ENV.API_URL || 'http://app:8000/api/checkout';
+    const url = 'http://app:8000/api/checkout-event';
 
     // Geramos um email aleatório (ex: user_12345@test.com)
     const randomEmail = `user_${Math.floor(Math.random() * 100000)}@test.com`;

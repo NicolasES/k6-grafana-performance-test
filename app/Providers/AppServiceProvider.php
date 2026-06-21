@@ -13,6 +13,8 @@ use App\Application\Ports\DatabaseTransactionInterface;
 use App\Infrastructure\Adapters\FakePaymentGatewayAdapter;
 use App\Infrastructure\Adapters\LaravelEmailSenderAdapter;
 use App\Infrastructure\Adapters\LaravelDatabaseTransactionAdapter;
+use App\Application\Ports\EventDispatcherInterface;
+use App\Infrastructure\Adapters\LaravelEventDispatcherAdapter;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -26,6 +28,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(PaymentGatewayInterface::class, FakePaymentGatewayAdapter::class);
         $this->app->bind(EmailSenderInterface::class, LaravelEmailSenderAdapter::class);
         $this->app->bind(DatabaseTransactionInterface::class, LaravelDatabaseTransactionAdapter::class);
+        $this->app->bind(EventDispatcherInterface::class, LaravelEventDispatcherAdapter::class);
     }
 
     /**
