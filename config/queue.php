@@ -73,6 +73,34 @@ return [
             'after_commit' => false,
         ],
 
+        'rabbitmq' => [
+            'driver' => 'rabbitmq',
+            'queue' => env('RABBITMQ_QUEUE', 'default'),
+            'hosts' => [
+                [
+                    'host' => env('RABBITMQ_HOST', 'rabbitmq'),
+                    'port' => env('RABBITMQ_PORT', 5672),
+                    'user' => env('RABBITMQ_USER', 'guest'),
+                    'password' => env('RABBITMQ_PASSWORD', 'guest'),
+                    'vhost' => env('RABBITMQ_VHOST', '/'),
+                ],
+            ],
+            'options' => [
+                'queue' => [
+                    // Desabilita a confirmação de entrega por mensagem (round-trip extra)
+                    // Troca: se o PHP morrer entre o publish e o ack, a mensagem pode perder-se
+                    'publisher_confirms' => env('RABBITMQ_PUBLISHER_CONFIRMS', false),
+
+                    // Quantas mensagens o consumer busca de uma vez do broker
+                    // Mais alto = menos round-trips, mas mais memória por worker
+                    'prefetch_count' => env('RABBITMQ_PREFETCH_COUNT', 10),
+
+                    // Mantém a conexão TCP viva com heartbeats (reduz reconexões)
+                    'heartbeat' => env('RABBITMQ_HEARTBEAT', 60),
+                ],
+            ],
+        ],
+
         'deferred' => [
             'driver' => 'deferred',
         ],
